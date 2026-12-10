@@ -140,3 +140,8 @@ artefato do timeframe (ou de sorte) e pesa contra a aprovação.
 O resultado depende de onde a barra começa: forte em :00, decai e some em :10/:12. Parte do
 "edge" é da grade alinhada ao relógio, não um efeito estrutural. **Veredito: reprovada** —
 frágil a timeframe e a fase da barra; não vale levar para paper.
+
+### AC exponencial: mesma bateria (`scripts/study_btceth_acewm_robustez.py`)
+
+Valid bp médio: 15m :00 +6,4 (89% p<0,05) · :02 +1,8 · :05 +1,4 · :07 +2,4 · :10 0,0 · :12 −1,4 ·
+10m −1,7 · 20m −4,6. Ainda mais dependente da grade :00 do que a winsorizada. Não muda o veredito.
