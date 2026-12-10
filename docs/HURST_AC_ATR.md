@@ -125,3 +125,18 @@ AC winsorizada, horizonte de 4h mantido, N {100, 200, 400} barras, 3 regras:
 morre. Um efeito real de "continuação após queda forte com autocorrelação alta" deveria
 aparecer, ainda que mais fraco, nos timeframes vizinhos. Isso aproxima a candidata de um
 artefato do timeframe (ou de sorte) e pesa contra a aprovação.
+
+### Grade de 15m deslocada (`scripts/study_btceth_ac_offset.py`)
+
+| Offset | Treino bp | Valid bp | Valid anual | células p<0,05 valid |
+| --- | --- | --- | --- | --- |
+| :00 | +7,8 | +7,7 | +11,6% | 89% |
+| :02 | +5,4 | +4,8 | +8,6% | 78% |
+| :05 | +6,4 | +3,4 | +6,2% | 56% |
+| :07 | +2,3 | +3,1 | +5,3% | 56% |
+| :10 | +5,2 | −1,8 | −2,9% | 0% |
+| :12 | +0,9 | −0,1 | +0,1% | 11% |
+
+O resultado depende de onde a barra começa: forte em :00, decai e some em :10/:12. Parte do
+"edge" é da grade alinhada ao relógio, não um efeito estrutural. **Veredito: reprovada** —
+frágil a timeframe e a fase da barra; não vale levar para paper.
