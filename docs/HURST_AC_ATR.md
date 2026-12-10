@@ -110,3 +110,18 @@ A única variante de Hurst que se sustenta é a VR2, que é matematicamente quas
 autocorrelação lag-1 (H ≈ ½ + ½·log₂(1+ρ₁)). Hurst de escala mais longa (R/S, k até 8 ou 16)
 dilui o sinal. Conclusão: o efeito é a autocorrelação lag-1 de 15m; o Hurst não acrescenta.
 Adotada: AC lag-1 winsorizada (3σ), N=200.
+
+### Sensibilidade ao timeframe (`scripts/study_btceth_ac_tf.py`)
+
+AC winsorizada, horizonte de 4h mantido, N {100, 200, 400} barras, 3 regras:
+
+| TF | Treino bp | Valid bp | Valid anual | células p<0,05 valid |
+| --- | --- | --- | --- | --- |
+| 10min | +11,4 | −3,2 | −6,8% | 0% |
+| **15min** | +7,8 | **+7,7** | **+11,6%** | **89%** |
+| 20min | +7,3 | −1,0 | −1,1% | 0% |
+
+**Alerta:** o sinal só existe em 15m. Em 10m e 20m o treino é positivo mas a validação
+morre. Um efeito real de "continuação após queda forte com autocorrelação alta" deveria
+aparecer, ainda que mais fraco, nos timeframes vizinhos. Isso aproxima a candidata de um
+artefato do timeframe (ou de sorte) e pesa contra a aprovação.
