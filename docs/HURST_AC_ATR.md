@@ -91,3 +91,22 @@ Lighter (VPS) e execução simultânea das duas pernas.
 
 O efeito está no lag 1 (barra de 15m imediatamente anterior); lags maiores e retornos de 1h
 não carregam. Winsorizar e ponderar exponencialmente mantêm ou melhoram a validação.
+
+### Variantes do cálculo de Hurst (`scripts/study_btceth_hurst_variantes.py`)
+
+Mesmo protocolo, com H no lugar da AC. Média por cálculo:
+
+| Cálculo | Treino bp | Valid bp | p<0,05 treino | valid |
+| --- | --- | --- | --- | --- |
+| var. agregada k=1,2 (VR2) | +7,5 | +6,3 | 67% | 89% |
+| momento absoluto | +5,8 | +5,5 | 33% | 67% |
+| var. agregada k=1..16 | +7,3 | +3,8 | 78% | 44% |
+| exponencial | +9,9 | +3,5 | 78% | 44% |
+| winsorizado | +9,3 | +2,6 | 100% | 11% |
+| var. agregada k=1..8 (base) | +6,0 | +2,3 | 56% | 22% |
+| R/S clássico | +4,4 | +1,1 | 56% | 22% |
+
+A única variante de Hurst que se sustenta é a VR2, que é matematicamente quase a própria
+autocorrelação lag-1 (H ≈ ½ + ½·log₂(1+ρ₁)). Hurst de escala mais longa (R/S, k até 8 ou 16)
+dilui o sinal. Conclusão: o efeito é a autocorrelação lag-1 de 15m; o Hurst não acrescenta.
+Adotada: AC lag-1 winsorizada (3σ), N=200.
