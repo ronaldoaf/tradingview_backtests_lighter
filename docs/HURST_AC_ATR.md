@@ -44,3 +44,32 @@ Controle: 200 sorteios de entradas aleatórias com mesmo lado, mesmo SL/TP e mes
 
 **Veredito:** reprovada. O filtro de regime não acrescenta vantagem consistente ao acaso
 com a mesma gestão de ATR em nenhum dos 5 ativos.
+
+## Desdobramento: mapas de calor e o sintético BTC/ETH
+
+Mapas 5×5 (quintis de Hurst ou AC × quintis do retorno das 4h anteriores → retorno médio das
+4h seguintes), 15m, N=100, nos 5 ativos (`scripts/heatmap_hurst_ac.py`). Padrão "persistente
+continua, antipersistente reverte" aparece fraco em BTC, ETH e US100, nada no XAU, invertido
+no WTI. Nenhuma célula com |t|>2 nos ativos isolados.
+
+No **sintético BTC/ETH** apareceu o canto "queda forte da razão + AC alta → continua caindo"
+(−0,13% em 4h, t=−2,8). Regra testada (`scripts/study_btceth_ac.py`): se o retorno 4h da razão
+está abaixo do quantil qp **e** a AC lag-1 (janela N) acima do quantil qx — limiares medidos só
+no treino — vende a razão (long ETH / short BTC) na barra seguinte por 4h, sem sobreposição.
+Custo 4 pernas (1,7 bp), funding ignorado (o líquido BTC-short/ETH-long é ~0,3%/ano).
+Controle: 2000 sorteios de vendas da razão em barras aleatórias do mesmo período.
+Treino 2020-01 → 2024-01, validação 2024-01 → 2026-09.
+
+| N | Regra | Treino bp / p_ctl | Validação bp / anual / DD / p_ctl |
+| --- | --- | --- | --- |
+| 200 | ret<q20, AC>q80 | +6,5 / 0,014 | +5,5 / +13% / −13% / 0,003 |
+| 200 | ret<q10, AC>q80 | +10,1 / 0,004 | +11,1 / +15% / −7% / 0,001 |
+| 200 | ret<q20, AC>q90 | +12,4 / 0,003 | +10,9 / +14% / −13% / 0,002 |
+| 100 | ret<q10, AC>q80 | +9,2 / 0,007 | +5,8 / +9% / −12% / 0,019 |
+| 50 | ret<q20, AC>q80 | +6,2 / 0,012 | +3,4 / +9% / −17% / 0,027 |
+| — | só ret<q10 (sem filtro) | +4,8 / 0,017 | +2,5 / +9% / −29% / 0,025 |
+
+Com AC, 9 de 12 variantes ficam positivas na validação e a janela N=200 se sustenta em
+todos os cortes extremos. A versão com Hurst no lugar da AC é mais fraca e instável (N=50
+morre na validação). **Candidata**, não aprovada: falta checar por ano, custo real do par na
+Lighter (VPS) e execução simultânea das duas pernas.
