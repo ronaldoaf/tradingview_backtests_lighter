@@ -73,3 +73,21 @@ Com AC, 9 de 12 variantes ficam positivas na validação e a janela N=200 se sus
 todos os cortes extremos. A versão com Hurst no lugar da AC é mais fraca e instável (N=50
 morre na validação). **Candidata**, não aprovada: falta checar por ano, custo real do par na
 Lighter (VPS) e execução simultânea das duas pernas.
+
+### Variantes do cálculo da AC (`scripts/study_btceth_ac_variantes.py`)
+
+8 cálculos × N {100, 200, 400} × 3 regras, limiares do treino. Média por cálculo:
+
+| Cálculo | Treino bp | Valid bp | células p<0,05 treino | valid |
+| --- | --- | --- | --- | --- |
+| exponencial (EWM span=N) | +8,5 | +6,4 | 89% | 89% |
+| lag1 (base) | +8,3 | +6,4 | 67% | 89% |
+| winsorizado 3σ | +7,9 | +7,7 | 78% | 89% |
+| soma lags 1–4 | +6,9 | +4,9 | 56% | 44% |
+| retornos de 1h | +6,9 | +1,0 | 56% | 0% |
+| sinal dos retornos | +6,2 | +2,9 | 56% | 44% |
+| lag4 | +2,3 | −0,4 | 11% | 11% |
+| lag2 | −0,7 | +0,5 | 0% | 0% |
+
+O efeito está no lag 1 (barra de 15m imediatamente anterior); lags maiores e retornos de 1h
+não carregam. Winsorizar e ponderar exponencialmente mantêm ou melhoram a validação.
