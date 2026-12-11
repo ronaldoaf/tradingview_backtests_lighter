@@ -11,7 +11,7 @@ Regra: se o basis se afasta mais de k bps da mediana de 72h, vende a corretora c
 | US100 | 5,4 bps (era 11–12 em jul–ago) | +4,2 bps (k10, 39 trades); zero com custo de 8 bps | -1,4 a -2,7 bps | Reprovado (edge sumiu) |
 | WTI | 3,6 bps | ~0 | -1,2 a -3 bps | Reprovado |
 | BTC | 1,4 bps | negativo | -2 a -4 bps | Reprovado |
-| ETH | 1,3 bps | ~0 | sem dado 1m | Reprovado |
+| ETH | 1,3 bps | ~0 | -2 a -3 bps | Reprovado |
 
 No período todo o US100 parecia ótimo (+7,9 bps por trade com lag 1, 236 trades), mas quase todo o lucro veio de julho a setembro, quando o NAS100 da AlphaX tinha volume baixíssimo e fechamentos velhos. O desvio médio caiu de 13 bps (jul/ago) para 3–4 bps (out–dez), abaixo do custo. Com lag 0 tudo parece lucrativo, mas isso é só a distância entre dois "últimos negócios" no mesmo instante, não é executável.
 
