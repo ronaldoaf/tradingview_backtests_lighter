@@ -81,3 +81,15 @@ Cada filtro decide se a estratégia opera no dia usando só informação dispon�
 
 - BTC acima da MA50 é o filtro de regime mais útil: resolve a Covid e melhora a validação, mas piora o treino (0,97). BTC acima da MA200 é o único que deixa 2026 positivo, mas piora a validação.
 - Nenhum filtro de regime melhora treino e validação ao mesmo tempo. O filtro de curva de capital da seção anterior continua sendo a melhor opção, e combiná-lo com BTC acima da MA50 é o próximo teste natural.
+
+## Combinação: curva de capital + BTC acima da MA50
+Duas formas de combinar: (a) opera só quando os dois filtros estão ligados; (b) aplica a média da curva sobre a curva sombra já filtrada pelo BTC. Grade com BTC MA 30/50/100 e curva N 30/50/100/150 em `results/autocorr_1h/combo_grade.csv`.
+
+| variante | treino | valid. | 2026 | Covid (Sharpe) | queda máx. valid. | ret./ano valid. |
+|---|---|---|---|---|---|---|
+| só curva N=50 | **1,22** | 1,44 | +14% | 0,45 | -38% | 61% |
+| só BTC>MA50 | 0,97 | 1,48 | -15% | 2,15 | -34% | 59% |
+| (a) os dois ligados, N=50 | 0,64 | 1,37 | 0% | 1,38 | -33% | 46% |
+| (b) curva da sombra filtrada, N=50 | 0,78 | **1,50** | +4% | 0,85 | **-28%** | 51% |
+
+**A combinação não vale a pena.** Os dois filtros se sobrepõem: juntos, cortam dias demais. O treino cai para 0,6–0,9 em quase toda a grade, e a queda máxima melhora pouco (cerca de 5 a 10 pontos), com retorno menor. O melhor candidato continua sendo **só o filtro de curva de capital**, que é o único que mantém o Sharpe do treino, deixa 2026 positivo e é robusto ao N.
