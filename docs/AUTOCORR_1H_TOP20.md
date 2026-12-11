@@ -52,7 +52,7 @@ Sinal = sinal(autocorrelação dos últimos W h) × sinal(retorno das últimas L
 Nenhum passa.
 
 ## 5. Achado lateral (não é autocorrelação)
-A reversão simples "contra o candle das 23h UTC, segura 24h" no top 20 dá Sharpe 1,25 no treino e 1,33 na validação, mas **só nessa hora**: nas outras 23 fases a mediana é negativa (-0,28 / -0,34), e 2026 até agora está em -28%. Placebo de sinal aleatório: p95 do Sharpe = -0,12. Queda máxima de -95% a 1x sem alavancagem, então não é operável como está. É um efeito de horário (fechamento diário da Binance), que já tem linha própria de estudo no projeto (hora do dia). Fica como pista, não como estratégia. Ver `results/autocorr_1h/rev_fases.csv`.
+A reversão simples "contra o candle das 23h UTC, segura 24h" no top 20 dá Sharpe 1,25 no treino e 1,33 na validação, mas **só nessa hora**: nas outras 23 fases a mediana é negativa (-0,28 / -0,34), e 2026 até agora está em -28%. Placebo de sinal aleatório: p95 do Sharpe = -0,12. Queda máxima de 0,95 em log-retorno acumulado (cerca de -61%) a 1x, então não é operável como está. É um efeito de horário (fechamento diário da Binance), que já tem linha própria de estudo no projeto (hora do dia). Fica como pista, não como estratégia. Ver `results/autocorr_1h/rev_fases.csv`.
 
 ## Arquivos
 - `scripts/autocorr_1h/`: `dl.py` (download), `uni.py` (universo mensal), `ac.py` (níveis e persistência), `strat.py` (grade cripto), `ativos5.py` (5 ativos), `rev.py` (fases e placebo da reversão).
