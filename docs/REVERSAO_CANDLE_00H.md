@@ -63,3 +63,21 @@ Todos os stops são executados no fechamento de 1h (os dados são de 1h, então 
 - **Stops clássicos (por moeda ou diário) não servem.** Eles melhoram o treino, mas pioram a validação, como costuma acontecer em estratégias de reversão: o stop corta justamente a posição que ia reverter. A queda de 2026 continua igual.
 - O disjuntor por queda máxima liga tarde e volta tarde.
 - **O filtro de curva de capital funciona:** opera só quando a curva sombra da estratégia está acima da sua média de N dias. Esse filtro é robusto em N de 30 a 150, com Sharpe de validação entre 1,11 e 1,52, 2026 entre 0% e +24% e queda máxima de validação entre -29% e -40%. Ele não resolve a queda da Covid em 2020, que continua entre -38% e -59% conforme o N.
+
+## Filtros de regime (top 20, custo real)
+Cada filtro decide se a estratégia opera no dia usando só informação disponível até as 00h UTC. Grade completa em `results/autocorr_1h/regime_grade.csv`. A coluna "Covid" mostra o Sharpe de fev a abr de 2020.
+
+| filtro (opera quando...) | treino | valid. | 2026 (ret.) | Covid | queda máx. valid. |
+|---|---|---|---|---|---|
+| sempre | 1,22 | 1,38 | -24% | -1,15 | -47% |
+| BTC acima da MA50 | 0,97 | 1,48 | -15% | **+2,15** | -34% |
+| BTC acima da MA200 | 1,12 | 1,05 | **+9%** | -0,27 | -42% |
+| volatilidade do BTC abaixo da mediana | 0,74 | 0,82 | -10% | -0,97 | -38% |
+| correlação entre moedas baixa | 1,01 | 1,12 | -35% | +1,85 | -40% |
+| movimento do mercado no candle < 2% | 0,86 | 1,27 | -30% | -1,47 | -46% |
+| *curva acima da média de 50d (referência)* | 1,22 | 1,44 | +14% | | -38% |
+
+**O achado principal é de diagnóstico:** a versão neutra ao mercado (reverter cada moeda contra a média do candle, ficando long/short) dá Sharpe de **0,01 no treino e 0,60 na validação**. Quase todo o ganho vem de reverter a **direção do mercado inteiro** no candle das 00h, não das moedas individualmente. Por isso funciona em BTC e ETH, e por isso o risco é direcional: em crashes como o da Covid, a estratégia compra a queda todo dia.
+
+- BTC acima da MA50 é o filtro de regime mais útil: resolve a Covid e melhora a validação, mas piora o treino (0,97). BTC acima da MA200 é o único que deixa 2026 positivo, mas piora a validação.
+- Nenhum filtro de regime melhora treino e validação ao mesmo tempo. O filtro de curva de capital da seção anterior continua sendo a melhor opção, e combiná-lo com BTC acima da MA50 é o próximo teste natural.
