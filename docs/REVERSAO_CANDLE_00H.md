@@ -93,3 +93,28 @@ Duas formas de combinar: (a) opera só quando os dois filtros estão ligados; (b
 | (b) curva da sombra filtrada, N=50 | 0,78 | **1,50** | +4% | 0,85 | **-28%** | 51% |
 
 **A combinação não vale a pena.** Os dois filtros se sobrepõem: juntos, cortam dias demais. O treino cai para 0,6–0,9 em quase toda a grade, e a queda máxima melhora pouco (cerca de 5 a 10 pontos), com retorno menor. O melhor candidato continua sendo **só o filtro de curva de capital**, que é o único que mantém o Sharpe do treino, deixa 2026 positivo e é robusto ao N.
+
+## Filtro: o próprio ativo acima da sua MA diária
+Opera uma moeda só quando o fechamento diário de ontem está acima da MA de N dias dessa mesma moeda.
+
+**Top 20:**
+| filtro | treino | valid. | 2026 (ret.) | Covid | queda máx. treino / valid. |
+|---|---|---|---|---|---|
+| sem filtro | 1,22 | 1,38 | -24% | -1,15 | -61% / -47% |
+| acima da MA10 | 1,18 | 0,65 | -30% | 1,31 | -35% / -30% |
+| **acima da MA20** | 1,12 | 1,14 | -20% | 1,91 | **-35% / -21%** |
+| acima da MA50 | 1,36 | 1,24 | -11% | 1,18 | -33% / -22% |
+| abaixo da MA20 | 0,82 | 1,00 | -21% | -2,14 | -61% / -36% |
+
+**5 ativos (Sharpe treino / valid.):**
+| ativo | sem filtro | MA10 | MA20 | MA50 |
+|---|---|---|---|---|
+| BTC | 1,01 / 0,67 | 1,63 / 0,05 | 1,55 / 0,16 | 1,11 / 0,48 |
+| ETH | 0,85 / 1,00 | 0,77 / 0,31 | 0,67 / 0,32 | 0,32 / 0,54 |
+| US100 | 0,20 / -0,41 | 1,06 / -0,39 | 0,67 / 0,52 | 0,17 / 0,04 |
+| WTI | 0,25 / 0,45 | 0,36 / 0,04 | 0,07 / 0,10 | 0,04 / 0,65 |
+| XAU | -0,81 / -0,63 | -1,11 / -0,30 | -0,60 / -0,50 | -0,27 / -0,51 |
+
+- **No top 20, o filtro corta o risco pela metade:** a queda máxima cai de 61% para 35% no treino e de 47% para 21% na validação, e a Covid vira ganho. O custo é o retorno, que cai mais ou menos pela metade (40% contra 93% ao ano no treino, 30% contra 72% na validação), porque a estratégia fica fora em cerca de metade dos dias. O Sharpe cai pouco com a MA20 (1,14 na validação contra 1,38) e se mantém com a MA50 (1,36 / 1,24).
+- **Não resolve 2026**, que continua negativo com qualquer N (-11% a -30%). O filtro de curva de capital continua sendo o único que deixa 2026 positivo.
+- **Em BTC e ETH isolados piora a validação** em todos os N, e nos ativos tradicionais segue sendo ruído.
