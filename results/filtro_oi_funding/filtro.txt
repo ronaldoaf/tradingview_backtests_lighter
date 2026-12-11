@@ -1,0 +1,42 @@
+
+== fund_p>0.8: 30 estrategias com dados ==
+melhora vs sem filtro: 6/30; p<0,05 vs placebo: 3; p>0,95 (piora): 0; p medio 0.42; soma ganho log -16.62 (placebo -18.86)
+  btc: 8 est, melhora 1, p medio 0.40, trades 8903 pulados 2001, ganho log -4.56 (placebo -5.70), ret medio pulados +0.0032 vs mantidos +0.0048
+  eth: 15 est, melhora 1, p medio 0.45, trades 32778 pulados 6847, ganho log -12.04 (placebo -12.77), ret medio pulados +0.0025 vs mantidos +0.0027
+  wti: 4 est, melhora 3, p medio 0.23, trades 169 pulados 43, ganho log +0.25 (placebo -0.26), ret medio pulados -0.0052 vs mantidos +0.0112
+  xau: 3 est, melhora 1, p medio 0.51, trades 351 pulados 41, ganho log -0.27 (placebo -0.13), ret medio pulados +0.0076 vs mantidos +0.0032
+
+== fund_p>0.9: 29 estrategias com dados ==
+melhora vs sem filtro: 4/29; p<0,05 vs placebo: 0; p>0,95 (piora): 1; p medio 0.50; soma ganho log -11.48 (placebo -11.09)
+  btc: 8 est, melhora 2, p medio 0.45, trades 8903 pulados 1049, ganho log -2.63 (placebo -2.83), ret medio pulados +0.0036 vs mantidos +0.0045
+  eth: 15 est, melhora 1, p medio 0.48, trades 32778 pulados 4521, ganho log -8.65 (placebo -8.20), ret medio pulados +0.0027 vs mantidos +0.0026
+  wti: 3 est, melhora 1, p medio 0.46, trades 147 pulados 6, ganho log +0.04 (placebo -0.02), ret medio pulados -0.0063 vs mantidos +0.0061
+  xau: 3 est, melhora 0, p medio 0.73, trades 351 pulados 16, ganho log -0.24 (placebo -0.04), ret medio pulados +0.0168 vs mantidos +0.0031
+
+== oi_p>0.8: 31 estrategias com dados ==
+melhora vs sem filtro: 10/31; p<0,05 vs placebo: 2; p>0,95 (piora): 6; p medio 0.58; soma ganho log -12.05 (placebo -7.76)
+  btc: 8 est, melhora 3, p medio 0.49, trades 6463 pulados 1212, ganho log -1.87 (placebo -1.99), ret medio pulados +0.0022 vs mantidos +0.0022
+  eth: 15 est, melhora 4, p medio 0.68, trades 23128 pulados 4183, ganho log -9.70 (placebo -5.34), ret medio pulados +0.0030 vs mantidos +0.0015
+  wti: 5 est, melhora 3, p medio 0.38, trades 175 pulados 36, ganho log -0.16 (placebo -0.22), ret medio pulados +0.0053 vs mantidos +0.0102
+  xau: 3 est, melhora 0, p medio 0.65, trades 342 pulados 59, ganho log -0.32 (placebo -0.21), ret medio pulados +0.0059 vs mantidos +0.0035
+
+== oi_p>0.9: 29 estrategias com dados ==
+melhora vs sem filtro: 6/29; p<0,05 vs placebo: 2; p>0,95 (piora): 5; p medio 0.62; soma ganho log -6.36 (placebo -3.51)
+  btc: 8 est, melhora 3, p medio 0.45, trades 6463 pulados 586, ganho log -0.97 (placebo -0.90), ret medio pulados +0.0025 vs mantidos +0.0022
+  eth: 15 est, melhora 3, p medio 0.68, trades 23128 pulados 2095, ganho log -4.96 (placebo -2.48), ret medio pulados +0.0032 vs mantidos +0.0016
+  wti: 3 est, melhora 0, p medio 0.61, trades 145 pulados 12, ganho log -0.16 (placebo -0.05), ret medio pulados +0.0141 vs mantidos +0.0062
+  xau: 3 est, melhora 0, p medio 0.80, trades 342 pulados 25, ganho log -0.28 (placebo -0.07), ret medio pulados +0.0120 vs mantidos +0.0033
+
+== oi_dir>0.8: 31 estrategias com dados ==
+melhora vs sem filtro: 11/31; p<0,05 vs placebo: 2; p>0,95 (piora): 8; p medio 0.55; soma ganho log -12.87 (placebo -7.76)
+  btc: 8 est, melhora 3, p medio 0.54, trades 6463 pulados 1294, ganho log -3.55 (placebo -1.88), ret medio pulados +0.0035 vs mantidos +0.0019
+  eth: 15 est, melhora 4, p medio 0.63, trades 23128 pulados 4628, ganho log -8.86 (placebo -5.40), ret medio pulados +0.0026 vs mantidos +0.0015
+  wti: 5 est, melhora 3, p medio 0.24, trades 173 pulados 35, ganho log +0.08 (placebo -0.25), ret medio pulados -0.0014 vs mantidos +0.0115
+  xau: 3 est, melhora 1, p medio 0.70, trades 332 pulados 67, ganho log -0.55 (placebo -0.24), ret medio pulados +0.0084 vs mantidos +0.0032
+
+== comb>0.8: 29 estrategias com dados ==
+melhora vs sem filtro: 13/29; p<0,05 vs placebo: 1; p>0,95 (piora): 2; p medio 0.45; soma ganho log -0.51 (placebo -1.60)
+  btc: 8 est, melhora 4, p medio 0.42, trades 6463 pulados 329, ganho log -0.04 (placebo -0.35), ret medio pulados +0.0005 vs mantidos +0.0023
+  eth: 15 est, melhora 7, p medio 0.42, trades 23128 pulados 1141, ganho log -0.41 (placebo -1.25), ret medio pulados +0.0011 vs mantidos +0.0018
+  wti: 4 est, melhora 2, p medio 0.48, trades 164 pulados 6, ganho log +0.02 (placebo +0.00), ret medio pulados -0.0029 vs mantidos +0.0067
+  xau: 2 est, melhora 0, p medio 0.71, trades 221 pulados 8, ganho log -0.07 (placebo -0.01), ret medio pulados +0.0091 vs mantidos +0.0040
