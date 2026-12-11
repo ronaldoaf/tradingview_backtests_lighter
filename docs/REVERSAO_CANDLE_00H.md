@@ -47,3 +47,19 @@ Em BTC e ETH o efeito se confirma. Em US100, WTI e XAU a hora 00h UTC não tem s
 Stop por queda ou filtro de regime para evitar crashes como o da Covid; checar o funding na VPS; e rodar em modo sombra antes de usar dinheiro real.
 
 Scripts: `scripts/autocorr_1h/rev2.py` e `rev5.py`.
+
+## Stops (top 20, custo real)
+Todos os stops são executados no fechamento de 1h (os dados são de 1h, então o resultado é um pouco pior que um stop executado dentro da barra). Grade completa em `results/autocorr_1h/stop_grade.csv`.
+
+| variante | Sharpe treino | Sharpe valid. | queda máx. treino | queda máx. valid. | 2026 |
+|---|---|---|---|---|---|
+| sem stop | 1,22 | 1,38 | -61% | -47% | -24% |
+| stop por moeda 5% | 1,69 | 0,84 | -48% | -41% | -24% |
+| stop por moeda 20% | 1,37 | 1,30 | -54% | -47% | -25% |
+| stop diário da carteira 3% | 1,56 | 1,02 | -55% | -45% | -40% |
+| disjuntor de queda de 20% | 1,10 | 0,90 | -39% | -45% | -35% |
+| **curva acima da média de 50 dias** | 1,22 | 1,44 | -52% | -38% | **+14%** |
+
+- **Stops clássicos (por moeda ou diário) não servem.** Eles melhoram o treino, mas pioram a validação, como costuma acontecer em estratégias de reversão: o stop corta justamente a posição que ia reverter. A queda de 2026 continua igual.
+- O disjuntor por queda máxima liga tarde e volta tarde.
+- **O filtro de curva de capital funciona:** opera só quando a curva sombra da estratégia está acima da sua média de N dias. Esse filtro é robusto em N de 30 a 150, com Sharpe de validação entre 1,11 e 1,52, 2026 entre 0% e +24% e queda máxima de validação entre -29% e -40%. Ele não resolve a queda da Covid em 2020, que continua entre -38% e -59% conforme o N.
