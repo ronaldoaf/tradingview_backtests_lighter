@@ -15,3 +15,5 @@ data/silver/
 logs/
 results/cart4h_jun25/
 results/cart4h_full/
+results/filtro_oi_funding/*.pkl
+results/filtro_oi_funding/oi_*.parquet
