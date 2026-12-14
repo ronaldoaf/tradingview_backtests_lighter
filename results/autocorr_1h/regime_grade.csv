@@ -1,0 +1,57 @@
+filtro,param,periodo,ret_ano,sharpe,dd
+sem filtro,,treino,0.933,1.22,-0.613
+sem filtro,,valid,0.718,1.38,-0.468
+sem filtro,,2026,-0.237,-0.65,-0.446
+sem filtro,,covid,-1.58,-1.15,-0.613
+vol BTC 30d,baixa,treino,0.337,0.74,-0.46
+vol BTC 30d,baixa,valid,0.318,0.82,-0.377
+vol BTC 30d,baixa,2026,-0.099,-0.41,-0.259
+vol BTC 30d,baixa,covid,-0.502,-0.97,-0.297
+vol BTC 30d,alta,treino,0.532,0.89,-0.55
+vol BTC 30d,alta,valid,0.392,1.13,-0.3
+vol BTC 30d,alta,2026,-0.145,-0.52,-0.287
+vol BTC 30d,alta,covid,-1.09,-0.86,-0.469
+BTC vs MA50,acima,treino,0.42,0.97,-0.377
+BTC vs MA50,acima,valid,0.593,1.48,-0.339
+BTC vs MA50,acima,2026,-0.15,-0.66,-0.301
+BTC vs MA50,acima,covid,0.947,2.15,-0.173
+BTC vs MA50,abaixo,treino,0.449,0.72,-0.594
+BTC vs MA50,abaixo,valid,0.108,0.33,-0.325
+BTC vs MA50,abaixo,2026,-0.103,-0.36,-0.278
+BTC vs MA50,abaixo,covid,-2.543,-1.96,-0.586
+BTC vs MA200,acima,treino,0.559,1.12,-0.42
+BTC vs MA200,acima,valid,0.483,1.05,-0.422
+BTC vs MA200,acima,2026,0.09,0.46,-0.163
+BTC vs MA200,acima,covid,-0.141,-0.27,-0.275
+BTC vs MA200,abaixo,treino,0.317,0.59,-0.549
+BTC vs MA200,abaixo,valid,0.225,0.92,-0.46
+BTC vs MA200,abaixo,2026,-0.331,-1.07,-0.438
+BTC vs MA200,abaixo,covid,-1.456,-1.15,-0.48
+correlacao 30d,baixa,treino,0.464,1.01,-0.375
+correlacao 30d,baixa,valid,0.393,1.12,-0.402
+correlacao 30d,baixa,2026,-0.354,-1.35,-0.352
+correlacao 30d,baixa,covid,0.545,1.85,-0.089
+correlacao 30d,alta,treino,0.428,0.72,-0.652
+correlacao 30d,alta,valid,0.312,0.81,-0.322
+correlacao 30d,alta,2026,0.111,0.43,-0.236
+correlacao 30d,alta,covid,-2.129,-1.59,-0.595
+|mercado no candle 00h| <,0.005,treino,-0.135,-0.56,-0.568
+|mercado no candle 00h| <,0.005,valid,0.225,0.79,-0.298
+|mercado no candle 00h| <,0.005,2026,-0.083,-0.3,-0.289
+|mercado no candle 00h| <,0.005,covid,-0.238,-0.83,-0.202
+|mercado no candle 00h| <,0.01,treino,0.134,0.29,-0.63
+|mercado no candle 00h| <,0.01,valid,0.415,1.05,-0.442
+|mercado no candle 00h| <,0.01,2026,-0.248,-0.73,-0.414
+|mercado no candle 00h| <,0.01,covid,-0.051,-0.11,-0.245
+|mercado no candle 00h| <,0.02,treino,0.594,0.86,-0.676
+|mercado no candle 00h| <,0.02,valid,0.635,1.27,-0.462
+|mercado no candle 00h| <,0.02,2026,-0.305,-0.84,-0.444
+|mercado no candle 00h| <,0.02,covid,-1.979,-1.47,-0.649
+neutra ao mercado,sinal relativo,treino,0.003,0.01,-0.62
+neutra ao mercado,sinal relativo,valid,0.134,0.6,-0.22
+neutra ao mercado,sinal relativo,2026,-0.002,-0.01,-0.199
+neutra ao mercado,sinal relativo,covid,0.17,0.44,-0.129
+so direcao do indice,,treino,0.93,1.12,-0.665
+so direcao do indice,,valid,0.583,1.11,-0.479
+so direcao do indice,,2026,-0.236,-0.61,-0.434
+so direcao do indice,,covid,-1.75,-1.06,-0.665
