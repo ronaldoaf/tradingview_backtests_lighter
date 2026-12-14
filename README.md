@@ -97,6 +97,7 @@ Ordem cronológica inversa. Uma aprovada (no ouro), 23 reprovadas.
 
 | # | Estratégia (autor, id do script) | Doc | Diagnóstico |
 | --- | --- | --- | --- |
+| 25 | **Vortex Breakout (Trader DNA, vídeo `cd1C9TuK99c`)** | [VORTEX_BREAKOUT](docs/VORTEX_BREAKOUT.md) | **aprovada no ouro 1h**: +9 bp/trade no OOS, Sharpe 1,3, bate o controle, long e short positivos, confirmada nos candles da Lighter em 2026. M5 (o do vídeo) falha nos 5 ativos; reprovada em US100, WTI, BTC e ETH |
 | 24 | **Trailing SL Strategy (QuantNomad, `n3vj0MIi`)** | [LOTE7_TV](docs/LOTE7_TV.md) | **aprovada no ouro**: +20,4% a.a. vs +13,4% do B&H, Sharpe 1,10 vs 0,73, sobrevive a terços/OOS/custo ×4/controle. Reprovada em US100, BTC, ETH e WTI |
 | 23 | MACD ReLoaded (Kivanc, `VO6DY8s1`) | [LOTE3_TV](docs/LOTE3_TV.md) | 1/60 células acima do B&H, só no terço final |
 | 22 | ANN Strategy v2 (sirolf2009, `oY725jQw`) | [LOTE3_TV](docs/LOTE3_TV.md) | a "rede neural" é `sign(variação do ohlc4)`; −70% a.a. no 15m |
