@@ -118,3 +118,12 @@ Opera uma moeda só quando o fechamento diário de ontem está acima da MA de N 
 - **No top 20, o filtro corta o risco pela metade:** a queda máxima cai de 61% para 35% no treino e de 47% para 21% na validação, e a Covid vira ganho. O custo é o retorno, que cai mais ou menos pela metade (40% contra 93% ao ano no treino, 30% contra 72% na validação), porque a estratégia fica fora em cerca de metade dos dias. O Sharpe cai pouco com a MA20 (1,14 na validação contra 1,38) e se mantém com a MA50 (1,36 / 1,24).
 - **Não resolve 2026**, que continua negativo com qualquer N (-11% a -30%). O filtro de curva de capital continua sendo o único que deixa 2026 positivo.
 - **Em BTC e ETH isolados piora a validação** em todos os N, e nos ativos tradicionais segue sendo ruído.
+
+## Versão adotada (14/12/2026)
+- **Universo:** as 20 criptos de maior volume USDT na Binance no mês (volume das 4 semanas encerradas 1 semana antes do início do mês), sem stablecoins nem ações tokenizadas.
+- **Filtro:** opera a moeda só se o fechamento diário de ontem (00h UTC) estiver acima da sua MA de 50 dias.
+- **Entrada:** no fechamento do candle de 1h das 00:00 UTC, posição contrária à direção desse candle.
+- **Saída:** 24h depois, no fechamento do candle das 00:00 UTC do dia seguinte, quando a regra é reavaliada.
+- **Tamanho:** pesos iguais entre as moedas do top 20, com 1x de nocional total dividido por 20. As moedas filtradas ficam em caixa.
+- **Resultado esperado (custo real da Lighter):** Sharpe de 1,36 no treino e 1,24 na validação; queda máxima de -33% no treino e -22% na validação; retorno de 36% ao ano na validação; 2026 em -11%.
+- **Em BTC ou ETH isolados o filtro não ajuda.** Lá, a versão sem filtro é melhor.
